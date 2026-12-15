@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,7 +7,7 @@
 <title>Project Title · Your Name</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.gstatic.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -16,17 +17,9 @@
 
   <a class="back" href="index.html#coding">Back to coding projects</a>
 
-  <!--
-    HOW TO USE THIS TEMPLATE
-    1. Make a copy of this file for each project and rename it,
-       for example: project-weather-app.html
-    2. Edit the text below.
-    3. In index.html, point that project's "View code" link at your new file.
-  -->
-
   <header class="detail-head">
     <h1>Project Title</h1>
-    <p class="lede">Description </p>
+    <p class="lede">Description</p>
     <ul class="tags">
       <li>JavaScript</li>
       <li>Side Project</li>
@@ -38,17 +31,11 @@
     <section>
       <h2>What it does</h2>
       <p>Explain the project in a few sentences. What problem does it solve, or what is it for?</p>
-
-      <!-- Replace the placeholder with a screenshot: <img src="screenshot.png" alt="Describe the screenshot"> -->
-      <figure class="shot">
-        <div class="placeholder">Screenshot goes here</div>
-        <figcaption>A short caption for the screenshot.</figcaption>
-      </figure>
     </section>
 
     <section>
       <h2>How I built it</h2>
-      <p>Describe the tools and steps. Mention the languages, libraries, or frameworks you used, such as <code>Python</code> or <code>Flask</code>.</p>
+      <p>Describe the tools and steps. Mention the languages, libraries, or frameworks you used.</p>
       <ul class="plain">
         <li>First step or feature</li>
         <li>Second step or feature</li>
@@ -61,9 +48,39 @@
       <p>Write about what was hard, what you'd do differently, or what you want to add next.</p>
     </section>
 
+    <!-- SOURCE CODE -->
+    <section class="source-section">
+      <h2>Source Code</h2>
+      <p>The code behind this project.</p>
+
+      <div class="code-container">
+        <div class="code-header">
+          <span>script.js</span>
+          <button onclick="copyCode()">Copy Code</button>
+        </div>
+
+        <pre><code id="sourceCode" class="language-javascript">// Paste your source code here
+
+function example() {
+    console.log("Hello, world!");
+}</code></pre>
+      </div>
+    </section>
+
   </main>
-
-
 </div>
+
+<script>
+function copyCode() {
+    const code = document.getElementById("sourceCode").innerText;
+
+    navigator.clipboard.writeText(code).then(() => {
+        alert("Code copied!");
+    }).catch(() => {
+        alert("Unable to copy code.");
+    });
+}
+</script>
+
 </body>
 </html>
