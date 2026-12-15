@@ -189,3 +189,55 @@ p code { padding: 0.1rem 0.4rem; border-radius: 6px; background: rgba(169, 196, 
 .prose hr { border: 0; text-align: center; margin: 2.25rem 0; color: var(--lavender); }
 .prose hr::after { content: "✦  ✦  ✦"; letter-spacing: 0.6em; font-size: 0.8rem; }
 .prose-wrap { padding-top: 1.5rem; }
+
+
+.source-section {
+    margin-top: 50px;
+}
+
+.code-container {
+    background: #171923;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-top: 20px;
+    border: 1px solid #343746;
+}
+
+.code-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 18px;
+    background: #222633;
+    color: #e0e0e0;
+    font-family: monospace;
+    font-size: 13px;
+}
+
+.code-header button {
+    background: #414b61;
+    color: white;
+    border: none;
+    padding: 7px 13px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.code-header button:hover {
+    background: #596783;
+}
+
+.code-container pre {
+    margin: 0;
+    padding: 20px;
+    overflow-x: auto;
+    color: #e6e6e6;
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    white-space: pre;
+}
+
+.code-container code {
+    font-family: inherit;
+}
