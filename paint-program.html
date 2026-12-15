@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paint Program</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="stars" aria-hidden="true"></div>
+
+<div class="page detail">
+
+  <a class="back" href="index.html#coding">Back to coding projects</a>
+
+  <header class="detail-head">
+    <h1>Paint Program</h1>
+    <p class="lede">
+      An interactive drawing program that allows users to create digital artwork
+      using a customizable brush and color palette.
+    </p>
+    <ul class="tags">
+      <li>JavaScript</li>
+      <li>Creative Coding</li>
+      <li>Personal Project</li>
+    </ul>
+  </header>
+
+  <main>
+
+    <section>
+      <h2>What it does</h2>
+      <p>
+        This program functions as a simple digital canvas where users can draw
+        by clicking and dragging their mouse. It includes a palette of ten
+        different colors, allowing users to switch between colors while drawing.
+        Users can also adjust the size of their brush using the up and down
+        arrow keys.
+      </p>
+    </section>
+
+    <section>
+      <h2>How I built it</h2>
+      <p>
+        I used JavaScript and CodeHS's graphics library to create an interactive
+        drawing environment. The program responds to mouse and keyboard inputs,
+        using event handlers to determine when and where to draw, which color
+        to use, and how large the brush should be.
+      </p>
+
+      <ul class="plain">
+        <li>Created a color palette using individual colored rectangles.</li>
+        <li>Implemented mouse-drag functionality to draw circles across the canvas.</li>
+        <li>Used mouse-click coordinates to detect color selections.</li>
+        <li>Added keyboard controls to increase or decrease brush size.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>What I learned</h2>
+      <p>
+        Through this project, I practiced working with event-driven programming
+        and responding to user input. I learned how mouse coordinates can be
+        used to interact with objects on a canvas and how keyboard events can
+        modify variables in real time. It also gave me experience organizing
+        a program into smaller functions, each responsible for a specific part
+        of its functionality.
+      </p>
+    </section>
+
+    <section class="source-section">
+      <h2>Source Code</h2>
+      <p>The JavaScript code behind this project.</p>
+
+      <div class="code-container">
+        <div class="code-header">
+          <span>paint-program.js</span>
+          <button onclick="copyCode()">Copy Code</button>
+        </div>
+
+        <pre><code id="sourceCode" class="language-javascript">var color = "black";
+var radius = 10;
+
+function start(){
+    paintColorPalette();
+    mouseDragMethod(draw);
+    keyDownMethod(sizeChange);
+    mouseClickMethod(colorChange);
+}
+
+function paintColorPalette(){
+    var redRect = new Rectangle(40, 40);
+    redRect.setPosition(0, 440);
+    redRect.setColor("red");
+    add(redRect);
+
+    var orangeRect = new Rectangle(40, 40);
+    orangeRect.setPosition(40, 440);
+    orangeRect.setColor("orange");
+    add(orangeRect);
+
+    var yellowRect = new Rectangle(40, 40);
+    yellowRect.setPosition(80, 440);
+    yellowRect.setColor("yellow");
+    add(yellowRect);
+
+    var greenRect = new Rectangle(40, 40);
+    greenRect.setPosition(120, 440);
+    greenRect.setColor("green");
+    add(greenRect);
+
+    var blueRect = new Rectangle(40, 40);
+    blueRect.setPosition(160, 440);
+    blueRect.setColor("blue");
+    add(blueRect);
+
+    var purpleRect = new Rectangle(40, 40);
+    purpleRect.setPosition(200, 440);
+    purpleRect.setColor("purple");
+    add(purpleRect);
+
+    var whiteRect = new Rectangle(40, 40);
+    whiteRect.setPosition(240, 440);
+    whiteRect.setColor("white");
+    add(whiteRect);
+
+    var blackRect = new Rectangle(40, 40);
+    blackRect.setPosition(280, 440);
+    blackRect.setColor("black");
+    add(blackRect);
+
+    var grayRect = new Rectangle(40, 40);
+    grayRect.setPosition(320, 440);
+    grayRect.setColor("gray");
+    add(grayRect);
+
+    var pinkRect = new Rectangle(40, 40);
+    pinkRect.setPosition(360, 440);
+    pinkRect.setColor("pink");
+    add(pinkRect);
+
+    var title = new Rectangle(400, 40);
+    title.setPosition(0, 400);
+    title.setColor("DarkSalmon");
+    add(title);
+
+    var titletxt = new Text(
+        "Press up/down arrow keys to change size!",
+        "15pt Times New Roman"
+    );
+    titletxt.setPosition(30, 430);
+    titletxt.setColor("white");
+    add(titletxt);
+}
+
+function drawLine(x, y) {
+    var line = new Circle(radius);
+    line.setPosition(x, y);
+    line.setColor(color);
+    add(line);
+}
+
+function draw(e){
+    if (e.getX() > 0 && e.getX() < 400 &&
+        e.getY() > 0 && e.getY() < 380){
+        drawLine(e.getX(), e.getY());
+    }
+}
+
+function sizeChange(e){
+    if(e.key == "ArrowUp"){
+        radius += 2;
+    }
+    if(e.key == "ArrowDown"){
+        radius -= 2;
+    }
+}
+
+function colorChange(e){
+    if(e.getX() > 0 && e.getX() < 40 &&
+       e.getY() > 440 && e.getY() < 480){
+        color = "red";
+    }
+
+    if(e.getX() > 40 && e.getX() < 80 &&
+       e.getY() > 440 && e.getY() < 480){
+        color = "orange";
+    }
+
+    if(e.getX() > 80 && e.getX() < 120 &&
+       e.getY() > 440 && e.getY() < 480){
+        color = "yellow";
+    }
+
+    if(e.getX() > 120 && e.getX() < 160 &&
+       e.getY() > 440 && e.getY() < 480){
+        color = "green";
+    }
+
+    if(e.getX() > 160 && e.getX() < 200 &&
+       e.getY() > 440 && e.getY() < 480){
+        color = "blue";
+    }
+
+    if(e.getX() > 200 && e.getX() < 240 &&
+       e.getY() > 440 && e.getY() < 480){
+        color = "purple";
+    }
+
+    if(e.getX() > 240 && e.getX() < 280 &&
+       e.getY() > 440 && e.getY() < 480){
+        color = "white";
+    }
+
+    if(e.getX() > 280 && e.getX() < 320 &&
+       e.getY() > 440 && e.getY() < 480){
+        color = "black";
+    }
+
+    if(e.getX() > 320 && e.getX() < 360 &&
+       e.getY() > 440 && e.getY() < 480){
+        color = "gray";
+    }
+
+    if(e.getX() > 360 && e.getX() < 400 &&
+       e.getY() > 440 && e.getY() < 480){
+        color = "pink";
+    }
+}</code></pre>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+function copyCode() {
+    const code = document.getElementById("sourceCode").innerText;
+
+    navigator.clipboard.writeText(code).then(() => {
+        alert("Code copied!");
+    }).catch(() => {
+        alert("Unable to copy code.");
+    });
+}
+</script>
+
+</body>
+</html>
